@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SD INPRES SULAMU</title>
+<style>
+body{font-family:Arial;margin:0;background:#ffecec}
+header{background:#b30000;color:white;padding:15px;display:flex;align-items:center;gap:15px}
+nav{background:#cc0000;padding:10px}
+nav a{color:white;margin-right:15px;text-decoration:none;font-weight:bold}
+section{padding:20px}
+.card{background:white;padding:15px;margin:10px 0;border-radius:5px}
+button{padding:6px 12px;background:#b30000;color:white;border:none;border-radius:4px;cursor:pointer}
+input{padding:6px;margin:4px 0;width:250px}
+</style>
+</head>
+<body>
+
+<header>
+<img src="https://upload.wikimedia.org/wikipedia/commons/2/2e/Tut_Wuri_Handayani.png" height="60">
+<div>
+<h1>SD INPRES SULAMU</h1>
+<small>Mendidik dengan Hati dan Prestasi</small>
+</div>
+</header>
+
+<nav>
+<a href="#profil">Profil</a>
+<a href="#guru">Guru</a>
+<a href="#galeri">Galeri</a>
+<a href="#prestasi">Prestasi</a>
+<a href="#admin">Admin</a>
+</nav>
+
+<section id="profil">
+<h2>Profil Sekolah</h2>
+<p>SD INPRES SULAMU adalah sekolah dasar yang berkomitmen membentuk peserta didik yang beriman, cerdas, dan berkarakter.</p>
+</section>
+
+<section id="guru">
+<h2>Profil Guru</h2>
+<div id="listGuru"></div>
+</section>
+
+<section id="galeri">
+<h2>Galeri Kegiatan</h2>
+<div id="listGaleri"></div>
+</section>
+
+<section id="prestasi">
+<h2>Prestasi Sekolah</h2>
+<div id="listPrestasi"></div>
+</section>
+
+<section id="admin" class="card">
+<h2>Admin</h2>
+
+<div id="loginBox">
+<input id="user" placeholder="Username"><br>
+<input id="pass" type="password" placeholder="Password"><br>
+<button onclick="login()">Login</button>
+</div>
+
+<div id="panel" style="display:none">
+<button onclick="logout()">Logout</button>
+<h3>Panel Admin</h3>
+
+<h4>Tambah Guru</h4>
+<input id="nama" placeholder="Nama Guru"><br>
+<input id="mapel" placeholder="Mata Pelajaran"><br>
+<input id="jabatan" placeholder="Jabatan"><br>
+<input id="fb" placeholder="Link Facebook"><br>
+<input id="ig" placeholder="Link Instagram"><br>
+<input id="fotoGuru" type="file"><br>
+<button onclick="simpanGuru()">Simpan Guru</button>
+
+<h4>Tambah Galeri</h4>
+<input id="ketGaleri" placeholder="Keterangan"><br>
+<input id="fotoGaleri" type="file"><br>
+<button onclick="simpanGaleri()">Simpan Galeri</button>
+
+<h4>Tambah Prestasi</h4>
+<input id="judulPrestasi" placeholder="Judul Prestasi"><br>
+<input id="fotoPrestasi" type="file"><br>
+<button onclick="simpanPrestasi()">Simpan Prestasi</button>
+</div>
+</section>
+
+<script>
+let guru=[],galeri=[],prestasi=[];
+
+function login(){
+ if(user.value==='admin' && pass.value==='123'){
+  loginBox.style.display='none';
+  panel.style.display='block';
+  alert('Login berhasil');
+ }else alert('Login gagal');
+}
+
+function logout(){
+ panel.style.display='none';
+ loginBox.style.display='block';
+ user.value='';pass.value='';
+}
+
+function simpanGuru(){
+ let r=new FileReader();
+ r.onload=()=>{
+  guru.push({nama:nama.value,mapel:mapel.value,jabatan:jabatan.value,fb:fb.value,ig:ig.value,foto:r.result});
+  renderGuru();
+ };
+ r.readAsDataURL(fotoGuru.files[0]);
+}
+
+function renderGuru(){
+ listGuru.innerHTML='';
+ guru.forEach(g=>{
+  listGuru.innerHTML+=`<div class="card"><img src="${g.foto}" width="100"><br><b>${g.nama}</b><br>${g.mapel}<br>${g.jabatan}<br><a href="${g.fb}" target="_blank">FB</a> | <a href="${g.ig}" target="_blank">IG</a></div>`;
+ });
+}
+
+function simpanGaleri(){
+ let r=new FileReader();
+ r.onload=()=>{galeri.push({ket:ketGaleri.value,foto:r.result});renderGaleri();};
+ r.readAsDataURL(fotoGaleri.files[0]);
+}
+
+function renderGaleri(){
+ listGaleri.innerHTML='';
+ galeri.forEach(g=>{listGaleri.innerHTML+=`<div class="card"><img src="${g.foto}" width="150"><br>${g.ket}</div>`});
+}
+
+function simpanPrestasi(){
+ let r=new FileReader();
+ r.onload=()=>{prestasi.push({judul:judulPrestasi.value,foto:r.result});renderPrestasi();};
+ r.readAsDataURL(fotoPrestasi.files[0]);
+}
+
+function renderPrestasi(){
+ listPrestasi.innerHTML='';
+ prestasi.forEach(p=>{listPrestasi.innerHTML+=`<div class="card"><img src="${p.foto}" width="150"><br>${p.judul}</div>`});
+}
+</script>
+
+</body>
+</html>
